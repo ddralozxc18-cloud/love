@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12040f">
+<title>Это тебе</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Manrope:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  --bg1:#fff1f5;--bg2:#ffd6e3;--ink:#3a1624;--soft:#8a4a62;--accent:#ff4f81;--accent2:#ff8aa9;--card:rgba(255,255,255,.7);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg1:#1d0b14;--bg2:#3a1226;--ink:#ffe8ef;--soft:#e9a9bf;--accent:#ff5c8a;--accent2:#ff9ab6;--card:rgba(255,255,255,.07)}
+}
+:root[data-theme="dark"]{--bg1:#1d0b14;--bg2:#3a1226;--ink:#ffe8ef;--soft:#e9a9bf;--accent:#ff5c8a;--accent2:#ff9ab6;--card:rgba(255,255,255,.07)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:hidden;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.h{position:absolute;bottom:-40px;color:var(--accent2);opacity:0;animation:rise linear forwards}
+@keyframes rise{0%{transform:translateY(0) translateX(0) scale(.8);opacity:0}15%{opacity:.7}100%{transform:translateY(-110vh) translateX(var(--dx)) scale(1.2);opacity:0}}
+main{position:relative;height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:440px;text-align:center;padding:36px 26px;border-radius:28px;background:var(--card);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(255,79,129,.25);
+  transition:opacity .5s ease,transform .5s ease}
+.card.out{opacity:0;transform:translateY(12px)}
+.big{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(28px,8vw,38px);line-height:1.25;margin:0 0 14px}
+.txt{font-size:clamp(17px,4.6vw,20px);line-height:1.55;margin:0 0 28px;color:var(--ink)}
+.sub{font-size:14px;color:var(--soft);margin:18px 0 0}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 17px Manrope,system-ui,sans-serif;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));padding:15px 34px;border-radius:999px;
+  box-shadow:0 8px 24px rgba(255,79,129,.4);touch-action:manipulation}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--soft);box-shadow:none;border:1.5px solid var(--accent2)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:56px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--accent2);opacity:.35;transition:.3s}
+.dots i.on{opacity:1;background:var(--accent);transform:scale(1.3)}
+.pulse{display:inline-block;font-size:44px;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.2)}60%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.pulse,.h{animation:none}.card{transition:none}}
+/* ===== v2: ночное небо и аврора ===== */
+:root:root:root{--bg1:#12040f;--bg2:#2a0a24;--ink:#fff1f6;--soft:#f0b6cb;--accent:#ff4f86;--accent2:#ffa0bd;--card:rgba(30,8,26,.45)}
+body{background:#12040f}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;
+  background:radial-gradient(40% 35% at 20% 25%,rgba(255,61,127,.55),transparent 70%),radial-gradient(38% 40% at 80% 20%,rgba(122,60,255,.5),transparent 70%),radial-gradient(45% 40% at 70% 85%,rgba(255,138,92,.4),transparent 70%),radial-gradient(40% 35% at 15% 80%,rgba(190,40,120,.45),transparent 70%);
+  filter:blur(30px);animation:aurora 18s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate3d(0,0,0) rotate(0) scale(1)}100%{transform:translate3d(4%,-3%,0) rotate(12deg) scale(1.15)}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(2px 2px at 88% 46%,#ffd9e6,transparent),radial-gradient(1px 1px at 30% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 84%,#ffd9e6,transparent),radial-gradient(1px 1px at 60% 90%,#fff,transparent),radial-gradient(1.5px 1.5px at 46% 8%,#fff,transparent),radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55));
+  animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.h{color:#ff7aa3;text-shadow:0 0 14px rgba(255,79,134,.9)}
+.card{max-width:420px;padding:46px 28px 38px;border-radius:32px;border:1px solid transparent;
+  background:linear-gradient(rgba(26,8,24,.55),rgba(26,8,24,.55)) padding-box,linear-gradient(140deg,rgba(255,160,189,.85),rgba(255,255,255,.06) 40%,rgba(160,110,255,.7)) border-box;
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 30px 80px rgba(255,61,127,.3),0 0 60px rgba(122,60,255,.15)}
+.big{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(36px,11vw,50px);line-height:1.05;letter-spacing:-.01em;margin-bottom:18px}
+.big .w{background:linear-gradient(100deg,#ffd9e6,#ff8fb4 45%,#ffc27a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.txt{font-size:clamp(17px,4.8vw,20px);line-height:1.6;opacity:.94}
+.w{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(6px);animation:wIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wIn{to{opacity:1;transform:none;filter:blur(0)}}
+.pulse{font-size:52px;filter:drop-shadow(0 0 18px rgba(255,79,134,.85))}
+.dots i{width:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);opacity:1;transform:none}
+.dots i.on{background:linear-gradient(90deg,#ff4f86,#ffc27a);box-shadow:0 0 10px rgba(255,79,134,.8);transform:none}
+.btn{position:relative;overflow:hidden;padding:16px 38px;letter-spacing:.02em;background:linear-gradient(135deg,#ff4f86,#ff8a5c);box-shadow:0 10px 30px rgba(255,79,134,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.btn.ghost{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,160,189,.6);color:var(--soft);box-shadow:none}
+.btn.ghost::after{display:none}
+@media (prefers-reduced-motion:reduce){body::before,body::after,.btn::after{animation:none}.w{animation:none;opacity:1;transform:none;filter:none}}
+/* v3: анимация нажатия кнопки */
+.btn{transition:transform .18s cubic-bezier(.3,1.7,.5,1),box-shadow .18s ease}
+.btn:active{transform:scale(1.07,.92);box-shadow:0 5px 16px rgba(255,79,134,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+/* v4: пятна света кружатся по орбитам */
+body::before{display:none}
+.blobs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.b{position:absolute;width:75vmax;height:75vmax;border-radius:50%;left:calc(var(--x) - 37.5vmax);top:calc(var(--y) - 37.5vmax);
+  background:radial-gradient(closest-side,var(--c),transparent);will-change:transform;animation:orbit var(--t) linear infinite}
+@keyframes orbit{from{transform:rotate(0deg) translateX(var(--r)) rotate(0deg)}to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.b{animation:none}}
+/* v5: без бликов на кнопках */
+.btn::after{content:none;animation:none;display:none}
+/* v6: смайлик 🥹 без анимации */
+.pulse.still{animation:none}
+/* v7: заголовок не обрезается сверху и по бокам */
+.big .w{padding:.16em .1em;margin:-.16em -.1em}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i class="b" style="--x:20%;--y:25%;--c:rgba(255,61,127,.6);--r:30vmin;--t:26s"></i><i class="b" style="--x:80%;--y:20%;--c:rgba(122,60,255,.55);--r:34vmin;--t:32s;animation-direction:reverse;animation-delay:-9s"></i><i class="b" style="--x:70%;--y:85%;--c:rgba(255,138,92,.45);--r:28vmin;--t:29s;animation-delay:-14s"></i><i class="b" style="--x:15%;--y:80%;--c:rgba(190,40,120,.5);--r:32vmin;--t:35s;animation-direction:reverse;animation-delay:-20s"></i></div>
+<div id="hearts" aria-hidden="true"></div>
+<main><div class="card" id="card"></div></main>
+
+<script>
+// ✏️ Здесь можно поменять тексты на свои
+var STEPS = [
+  {big:"Привет, Полина", txt:"Тут кое-что есть для тебя. Это займёт всего минутку.", btn:"Открыть"},
+  {txt:"Я долго думал, как это сказать. Красивее не получилось, так что пусть будет просто честно."},
+  {txt:"Рядом с тобой мне легко. Я ловлю себя на том, что улыбаюсь, когда вижу твоё имя на экране."},
+  {txt:"Ты делаешь обычные дни особенными, и мне хочется, чтобы таких дней было больше."},
+  {big:"Ты мне очень нравишься", txt:"Я влюблён в тебя, Полина. И мне важно, чтобы ты это знала."}
+];
+var FINAL = {big:"Давай попробуем быть вместе?", yes:"Да 💗", no:"Подумаю"};
+var DONE  = {big:"Ты сделала меня самым счастливым", txt:"Я напишу тебе прямо сейчас. 💗"};
+
+var card = document.getElementById('card');
+var hearts = document.getElementById('hearts');
+var i = 0;
+
+function heart(n){
+  for(var k=0;k<n;k++){
+    var s=document.createElement('span');
+    s.className='h'; s.textContent=Math.random()>.3?'♥':'❤';
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(14+Math.random()*26)+'px';
+    s.style.setProperty('--dx',(Math.random()*80-40)+'px');
+    s.style.animationDuration=(6+Math.random()*6)+'s';
+    s.style.animationDelay=(Math.random()*1.5)+'s';
+    hearts.appendChild(s);
+    setTimeout(function(el){return function(){el.remove()}}(s),14000);
+  }
+}
+heart(10); setInterval(function(){heart(1)},900);
+
+function swap(html, after){
+  card.classList.add('out');
+  setTimeout(function(){ card.innerHTML=html; card.classList.remove('out'); if(after) after(); },420);
+}
+function dots(){
+  var d='<div class="dots">';
+  for(var k=0;k<STEPS.length;k++) d+='<i'+(k===i?' class="on"':'')+'></i>';
+  return d+'</div>';
+}
+function render(first){
+  if(i>=STEPS.length) return final();
+  var s=STEPS[i];
+  var html=(i>0?dots():'<div class="pulse">💌</div>')+
+    (s.big?'<h1 class="big">'+s.big+'</h1>':'')+
+    '<p class="txt">'+s.txt+'</p>'+
+    '<button class="btn" id="next">'+(s.btn||'Дальше')+'</button>';
+  var bind=function(){document.getElementById('next').addEventListener('click',function(){i++;render()})};
+  if(first){card.innerHTML=html;bind()} else swap(html,bind);
+}
+function final(){
+  swap('<div class="pulse">💗</div><h1 class="big">'+FINAL.big+'</h1>'+
+    '<div class="row" id="row"><button class="btn" id="yes">'+FINAL.yes+'</button>'+
+    '<button class="btn ghost" id="no">'+FINAL.no+'</button></div>'+
+    '<p class="sub" id="sub"></p>', function(){
+    var yes=document.getElementById('yes'), no=document.getElementById('no'), n=0;
+    var jokes=["Ну ещё подумай 🙂","Кнопка тоже стесняется","Почти получилось!","Она быстрее тебя","Может, всё-таки да?"];
+    function dodge(e){
+      e.preventDefault();
+      n++;
+      if(n>5){ no.textContent="Ладно, да 💗"; no.className="btn"; no.style.transform=""; no.style.position=""; no.style.left=""; no.style.top=""; document.getElementById('row').appendChild(no); no.onclick=accept; no.removeEventListener('pointerdown',dodge); return; }
+      if(no.parentNode!==document.body)document.body.appendChild(no);no.style.position='fixed';
+      var w=window.innerWidth-no.offsetWidth-24, h=window.innerHeight-no.offsetHeight-24;
+      no.style.left=(12+Math.random()*w)+'px'; no.style.top=(12+Math.random()*h)+'px';
+      no.style.zIndex=5;
+      document.getElementById('sub').textContent=jokes[(n-1)%jokes.length];
+    }
+    function accept(){
+      heart(60); no.remove();
+      swap('<div class="pulse still">🥹</div><h1 class="big">'+DONE.big+'</h1><p class="txt">'+DONE.txt+'</p>');
+    }
+    no.addEventListener('pointerdown',dodge);
+    no.addEventListener('click',function(e){e.preventDefault()});
+    yes.addEventListener('click',accept);
+  });
+}
+render(true);
+</script>
+<script>
+// пословное появление текста
+(function(){
+  var card=document.getElementById('card');
+  function split(el){
+    if(el.dataset.s) return; el.dataset.s=1;
+    var words=el.textContent.split(' '); el.textContent='';
+    words.forEach(function(w,k){
+      var s=document.createElement('span'); s.className='w'; s.textContent=w;
+      s.style.animationDelay=(0.15+k*0.07)+'s';
+      el.appendChild(s); if(k<words.length-1) el.appendChild(document.createTextNode(' '));
+    });
+  }
+  function run(){ card.querySelectorAll('.big,.txt').forEach(split); }
+  new MutationObserver(run).observe(card,{childList:true}); run();
+})();
+</script>
+<script>document.addEventListener('touchstart',function(){},{passive:true});</script>
+</body>
+</html>
