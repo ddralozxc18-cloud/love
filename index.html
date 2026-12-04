@@ -122,6 +122,12 @@ body::before{display:none}
 #vol::-moz-range-progress{height:6px;border-radius:6px;background:#ff4f86}
 #vol::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,79,134,.35)}
 @media (prefers-reduced-motion:reduce){.sheet,.panel,.grab{transition:none}}
+/* v9: шторку можно тянуть пальцем */
+.sheet.drag{transition:none}
+.sheet.drag .panel{pointer-events:auto;background:rgba(26,8,24,.74);border-color:rgba(255,160,189,.35);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 -20px 60px rgba(255,61,127,.22)}
+.sheet.drag .sheet-body{visibility:visible;transition:none}
+.sheet.drag .grab{width:100%}
+.meta{touch-action:none}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
 </head>
@@ -290,13 +296,38 @@ render(true);
   document.addEventListener('click',first,true); document.addEventListener('touchend',first,true);
   // шторка: тап или свайп по ручке
   function setOpen(o){sheet.classList.toggle('open',o); grab.setAttribute('aria-expanded',o?'true':'false');}
-  var y0=null;
-  grab.addEventListener('pointerdown',function(e){y0=e.clientY; try{grab.setPointerCapture(e.pointerId)}catch(_){}});
-  grab.addEventListener('pointerup',function(e){
-    if(y0===null) return; var d=e.clientY-y0; y0=null;
-    if(d<-20) setOpen(true); else if(d>20) setOpen(false); else setOpen(!sheet.classList.contains('open'));
-  });
-  grab.addEventListener('pointercancel',function(){y0=null});
+  // шторка следует за пальцем, а при отпускании доезжает до открытого или закрытого положения
+  var probe=document.createElement('div');
+  probe.style.cssText='position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;height:calc(30px + env(safe-area-inset-bottom,0px))';
+  document.body.appendChild(probe);
+  var drag=null;
+  function startDrag(e){
+    if(e.currentTarget!==grab&&e.target.closest&&e.target.closest('button')) return;
+    var max=sheet.offsetHeight-probe.offsetHeight, from=sheet.classList.contains('open')?0:max;
+    drag={id:e.pointerId,y0:e.clientY,from:from,y:from,max:max,moved:false,v:0,lastY:e.clientY,lastT:e.timeStamp};
+    try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
+  }
+  function moveDrag(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    var dy=e.clientY-drag.y0;
+    if(!drag.moved){ if(Math.abs(dy)<6) return; drag.moved=true; sheet.classList.add('drag'); }
+    drag.y=Math.min(drag.max,Math.max(0,drag.from+dy));
+    var dt=e.timeStamp-drag.lastT;
+    if(dt>=8){ drag.v=(e.clientY-drag.lastY)/dt; drag.lastY=e.clientY; drag.lastT=e.timeStamp; }
+    sheet.style.transform='translateY('+drag.y+'px)';
+  }
+  function endDrag(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    var d=drag; drag=null;
+    if(!d.moved){ setOpen(!sheet.classList.contains('open')); return; }
+    var open=Math.abs(d.v)>.35 ? d.v<0 : d.y<d.max/2;
+    sheet.classList.remove('drag'); setOpen(open); sheet.style.transform='';
+  }
+  grab.addEventListener('pointerdown',startDrag);
+  document.querySelector('.meta').addEventListener('pointerdown',startDrag);
+  document.addEventListener('pointermove',moveDrag);
+  document.addEventListener('pointerup',endDrag);
+  document.addEventListener('pointercancel',endDrag);
   grab.addEventListener('click',function(e){ if(e.detail===0) setOpen(!sheet.classList.contains('open')); });
   document.addEventListener('pointerdown',function(e){ if(sheet.classList.contains('open')&&!sheet.contains(e.target)) setOpen(false); });
   apply(); ui();
